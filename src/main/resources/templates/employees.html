@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Employee Management System</title>
+    <link rel="stylesheet" th:href="@{/css/employees.css}">
+</head>
+<body>
+<header class="page-header">
+    <div class="shell">
+        <h1>Employee Management System</h1>
+    </div>
+</header>
+<main class="shell main-content">
+    <p class="notice" role="status" th:if="${successMessage}" th:text="${successMessage}"></p>
+
+    <section class="panel" aria-labelledby="add-title">
+        <div class="panel-header">
+            <h2 id="add-title">Add employee</h2>
+        </div>
+        <form class="employee-form" th:action="@{/employees}" th:object="${employee}" method="post" novalidate>
+            <div th:replace="~{fragments :: employeeFields}"></div>
+            <div class="form-actions">
+                <button class="button primary" type="submit">Save employee</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="panel" aria-labelledby="employees-title">
+        <div class="panel-header">
+            <h2 id="employees-title">Employees</h2>
+            <span class="count" th:text="|${#lists.size(employees)} total|">0 total</span>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="employees-title">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Full name</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Phone</th>
+                        <th scope="col">Department</th>
+                        <th scope="col" class="numeric">Salary</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:if="${#lists.isEmpty(employees)}">
+                        <td class="empty" colspan="7">No employees yet.</td>
+                    </tr>
+                    <tr th:each="person : ${employees}">
+                        <td class="numeric-id" th:text="${person.id}"></td>
+                        <th scope="row" th:text="${person.fullName}"></th>
+                        <td th:text="${person.email}"></td>
+                        <td class="phone" th:text="${person.phone}"></td>
+                        <td th:text="${person.department}"></td>
+                        <td class="numeric" th:text="${#numbers.formatDecimal(person.salary, 1, 'COMMA', 2, 'POINT')}"></td>
+                        <td>
+                            <div class="row-actions">
+                                <a class="button secondary" th:href="@{/employees/{id}/edit(id=${person.id})}"
+                                   th:attr="aria-label=|Edit ${person.fullName}|">Edit</a>
+                                <form th:action="@{/employees/{id}/delete(id=${person.id})}" method="post"
+                                      onsubmit="return window.confirm('Delete this employee?');">
+                                    <button class="button danger" type="submit"
+                                            th:attr="aria-label=|Delete ${person.fullName}|">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>

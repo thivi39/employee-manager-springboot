@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edit employee | Employee Management System</title>
+    <link rel="stylesheet" th:href="@{/css/employees.css}">
+</head>
+<body>
+<header class="page-header">
+    <div class="shell">
+        <a class="header-brand" th:href="@{/employees}">Employee Management System</a>
+    </div>
+</header>
+<main class="shell main-content">
+    <section class="panel" aria-labelledby="edit-title">
+        <div class="panel-header">
+            <h1 id="edit-title">Edit employee</h1>
+            <span class="count" th:text="|ID ${employeeId}|">ID</span>
+        </div>
+        <form class="employee-form" th:action="@{/employees/{id}/update(id=${employeeId})}"
+              th:object="${employee}" method="post" novalidate>
+            <div th:replace="~{fragments :: employeeFields}"></div>
+            <div class="form-actions">
+                <button class="button primary" type="submit">Update employee</button>
+                <a class="button secondary" th:href="@{/employees}">Cancel</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>
